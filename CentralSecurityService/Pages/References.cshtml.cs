@@ -23,7 +23,7 @@ namespace CentralSecurityService.Pages
         {
             Logger.LogInformation("References page accessed.");
 
-            References = await ReferencesRepository.GetAllAsync(HttpContext.RequestAborted); // Example usage of the repository to fetch all references.
+            References = await ReferencesRepository.GetAllOrderedByUniqueReferenceIdAsync(ascending: true, HttpContext.RequestAborted); // Example usage of the repository to fetch all references.
 
             return Page();
         }
