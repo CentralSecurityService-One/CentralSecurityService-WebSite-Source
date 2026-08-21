@@ -69,6 +69,7 @@ namespace CentralSecurityService
             services.AddScoped<ICentralSecurityServiceDatabase, CentralSecurityServiceDatabase>();
 
             services.AddTransient<IReferencesRepository, ReferencesRepository>();
+            services.AddTransient<ICentralSecurityServiceDatabaseVersionsRepository, CentralSecurityServiceDatabaseVersionsRepository>();
 
             var app = builder.Build();
 
