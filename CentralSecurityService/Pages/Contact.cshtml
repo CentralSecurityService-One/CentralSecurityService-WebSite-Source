@@ -30,7 +30,7 @@
     <div class="alert alert-danger">@Model.ErrorMessage</div>
 }
 
-<form method="post">
+<form method="post" id="ContactFormId">
     <div>
         <label asp-for="EMailAddress">Your E-Mail (optional):</label>
         <input asp-for="EMailAddress" type="email" />
@@ -49,7 +49,7 @@
         <span asp-validation-for="Message" class="text-danger"></span>
     </div>
     <br />
-    <button type="submit">Send</button>
+    <button type="submit" id="SendButtonId" @(Model.SuccessMessage != null ? "disabled" : null)>Send</button>
 
     <input type="hidden" id="GoogleReCaptchaValueId" asp-for="GoogleReCaptchaValue" />
 </form>
@@ -58,4 +58,10 @@
     @* <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/4.0.0/jquery.js" integrity="sha512-jx7pKV1OCCwD8nJVKETycdimr+xPg3VCP0Wc5tX0RdpusPKEC72eB5cyqgT48K5HxbXvbxIc/oDVb70QMhSeLw==" crossorigin="anonymous" referrerpolicy="no-referrer"></script> *@
 
     <partial name="_ValidationScriptsPartial" />
+
+    <script>
+        document.getElementById("ContactFormId").addEventListener("submit", function () {
+            document.getElementById("SendButtonId").disabled = true;
+        });
+    </script>
 }
