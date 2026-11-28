@@ -34,6 +34,8 @@ namespace CentralSecurityService.Pages
 
         public string? ErrorMessage { get; set; }
 
+        public bool DisableSendButton { get; set; }
+
         public ContactModel(ILogger<ContactModel> logger)
         {
             Logger = logger;
@@ -103,6 +105,8 @@ namespace CentralSecurityService.Pages
 
                     SuccessMessage = "Your message has been sent.";
                     ModelState.Clear();
+
+                    DisableSendButton = true;
                 }
                 catch
                 {

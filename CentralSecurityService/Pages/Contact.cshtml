@@ -49,7 +49,7 @@
         <span asp-validation-for="Message" class="text-danger"></span>
     </div>
     <br />
-    <button type="submit" id="SendButtonId" @(Model.SuccessMessage != null ? "disabled" : null)>Send</button>
+    <button type="submit" id="SendButtonId" @(Model.DisableSendButton ? "disabled" : null)>Send</button>
 
     <input type="hidden" id="GoogleReCaptchaValueId" asp-for="GoogleReCaptchaValue" />
 </form>
