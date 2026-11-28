@@ -69,12 +69,13 @@ namespace CentralSecurityService.Pages
                 var subject = "www.CentralSecurityService.one Contact Page Submission.";
 
                 DateTime utcNow = DateTime.UtcNow;
+                DateTime utcNowLocalTime = utcNow.ToLocalTime();
 
                 string htmlBody = $"<html>www.CentralSecurityService.one Contact.<br><br>" +
                     $"Machine Name: <strong>{Environment.MachineName}</strong><br><br>" +
                     $"Url: <strong>{Request.Scheme}://{Request.Host}{Request.Path}</strong><br><br>" +
-                    $"Date & Time (UTC): <strong>{utcNow:dddd, d-MMM-yyyy h:mm:ss tt}</strong><br><br>" +
-                    $"Date & Time (Local): <strong>{utcNow.ToLocalTime():dddd, d-MMM-yyyy h:mm:ss tt}</strong><br><br>";
+                    $"Date & Time (UTC): <strong>{utcNow:dddd, d-MMM-yyyy HH:mm:ss} [{utcNow:h:mm:ss tt}]</strong><br><br>" +
+                    $"Date & Time (Local): <strong>{utcNowLocalTime:dddd, d-MMM-yyyy HH:mm:ss} [{utcNowLocalTime:h:mm:ss tt}]</strong><br><br>";
                 
                 if (!string.IsNullOrWhiteSpace(EMailAddress))
                     htmlBody += $"Sender E-Mail: {EMailAddress}<br><br>";
